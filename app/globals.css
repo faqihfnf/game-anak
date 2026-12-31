@@ -104,6 +104,9 @@
     animation: pop 0.55s cubic-bezier(0.3, 1.6, 0.6, 1);
     transform-origin: 200px 200px;
   }
+  .fly {
+    animation: fly 0.45s ease-out;
+  }
   .hop {
     animation: hop 0.45s ease-out backwards;
   }
@@ -125,6 +128,11 @@
   from {
     transform: scale(0.8);
     opacity: 0.2;
+  }
+}
+@keyframes fly {
+  from {
+    transform: translate(var(--from-x), var(--from-y)) scale(1.4);
   }
 }
 @keyframes hop {
