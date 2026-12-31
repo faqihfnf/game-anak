@@ -26,7 +26,7 @@ export function ParentProfiles() {
   function add() {
     const id = newId();
     const free = AVATARS.find((avatar) => !profiles.some((profile) => profile.avatar === avatar.id)) ?? AVATARS[0];
-    updateSaved((state) => withProfile(state, { id, nickname: `Anak ${profiles.length + 1}`, avatar: free.id }));
+    updateSaved((state) => withProfile(state, { id, nickname: `Anak ${profiles.length + 1}`, avatar: free.id }, Date.now()));
     setEditingId(id);
   }
 
@@ -46,7 +46,7 @@ export function ParentProfiles() {
                 <Avatar id={profile.avatar} className="size-12 flex-none" />
                 <p className="min-w-0 flex-1">
                   <span className="block truncate font-extrabold">{profile.nickname}</span>
-                  <span className="block text-[15px]">{profile.done.length} level selesai</span>
+                  <span className="block text-[15px]">{Object.keys(profile.done).length} level selesai</span>
                 </p>
                 <button
                   type="button"
@@ -79,7 +79,7 @@ function ProfileEditor({ profile, canRemove, onClose }: { profile: Profile; canR
     return (
       <div className="p-1">
         <p className="mb-2">
-          Hapus {profile.nickname} dan {profile.done.length} level yang selesai? Ini tidak bisa dibatalkan.
+          Hapus {profile.nickname} dan {Object.keys(profile.done).length} level yang selesai? Ini tidak bisa dibatalkan.
         </p>
         <div className="flex gap-2">
           <button
@@ -106,7 +106,7 @@ function ProfileEditor({ profile, canRemove, onClose }: { profile: Profile; canR
       onSubmit={(event) => {
         event.preventDefault();
         const nickname = cleanNickname(name, profile.nickname);
-        updateSaved((state) => withProfileChange(state, profile.id, { nickname, avatar }));
+        updateSaved((state) => withProfileChange(state, profile.id, { nickname, avatar }, Date.now()));
         onClose();
       }}
     >

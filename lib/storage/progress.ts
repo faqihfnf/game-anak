@@ -32,11 +32,10 @@ function write(state: SavedState): void {
 
 export function getSaved(): SavedState {
   if (!current) {
-    current = parseState(read());
-    if (!current) {
-      current = createState(newId);
-      write(current);
-    }
+    const stored = read();
+    current = parseState(stored, Date.now()) ?? createState(newId);
+    // Also saves an upgrade from an older version, so its levels are dated only once.
+    if (JSON.stringify(current) !== stored) write(current);
   }
   return current;
 }
@@ -51,7 +50,7 @@ export function updateSaved(change: (state: SavedState) => SavedState): void {
 
 function onOtherTab(event: StorageEvent): void {
   if (event.key !== KEY) return;
-  current = parseState(event.newValue) ?? current;
+  current = parseState(event.newValue, Date.now()) ?? current;
   listeners.forEach((listener) => listener());
 }
 

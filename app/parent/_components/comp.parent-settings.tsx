@@ -19,7 +19,7 @@ export function ParentSettings() {
   };
   const back = () => (window.history.length > 1 ? router.back() : router.push("/"));
   const child = saved && activeProfile(saved);
-  const finished = child?.done.length ?? 0;
+  const finished = Object.keys(child?.done ?? {}).length;
 
   return (
     <>
@@ -51,7 +51,7 @@ export function ParentSettings() {
               type="button"
               className="min-h-12 flex-1 rounded-full border-2 border-ink"
               onClick={() => {
-                updateSaved(withoutProgress);
+                updateSaved((state) => withoutProgress(state, Date.now()));
                 setConfirming(false);
               }}
             >
