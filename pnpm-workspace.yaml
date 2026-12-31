@@ -1,3 +1,5 @@
 allowBuilds:
   esbuild: true
   workerd: true
+# OpenNext copies node_modules and recreates its symlinks, which Windows refuses without Developer Mode.
+nodeLinker: hoisted

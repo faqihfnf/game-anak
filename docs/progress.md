@@ -1,6 +1,6 @@
 # Progres
 
-**Fase sekarang:** Fase 0 sampai 5 selesai ditulis dan menunggu merge. Fase 6 belum dimulai.
+**Fase sekarang:** Fase 0 sampai 5 sudah di-merge. Adapter dipindah ke OpenNext di branch `switch-to-opennext`, menunggu merge. Fase 6 belum dimulai: menunggu persetujuan skema dan `.env` berisi `DATABASE_URL`.
 
 ## Selesai
 
@@ -25,8 +25,8 @@
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
-| 2026-12-31 | Adapter: vinext, bukan `@opennextjs/cloudflare` | Dokumentasi Cloudflare (diperbarui 5 Nov 2026) menganjurkan vinext sebagai cara bawaan. Build dan preview lokal Workers terbukti jalan di komputer ini. OpenNext menyatakan dukungan Windows tidak dijamin. Risiko: vinext masih beta, jadi `pnpm build:next` ikut dijaga hijau supaya bisa kembali ke OpenNext tanpa mengubah kode app. |
-| 2026-12-31 | Perintah `cf` dan `cloudflare.config.ts`, bukan `wrangler.jsonc` | Itu bawaan `vinext init` saat ini. |
+| 2026-12-31 | *(Diganti, lihat baris OpenNext di bawah)* Adapter: vinext, bukan `@opennextjs/cloudflare` | Dokumentasi Cloudflare (diperbarui 5 Nov 2026) menganjurkan vinext sebagai cara bawaan. Build dan preview lokal Workers terbukti jalan di komputer ini. OpenNext menyatakan dukungan Windows tidak dijamin. Risiko: vinext masih beta, jadi `pnpm build:next` ikut dijaga hijau supaya bisa kembali ke OpenNext tanpa mengubah kode app. |
+| 2026-12-31 | *(Diganti)* Perintah `cf` dan `cloudflare.config.ts`, bukan `wrangler.jsonc` | Itu bawaan `vinext init` saat ini. |
 | 2026-12-31 | Font Baloo 2 dan Amiri disimpan di `public/fonts` | Tidak memanggil Google saat dipakai, dan siap untuk mode luring di Fase 5. |
 | 2026-12-31 | TypeScript 6 dan ESLint 9, bukan versi terbaru | `typescript-eslint` baru mendukung TypeScript di bawah 6.1, dan `eslint-config-next` dipasang dengan ESLint 9. |
 | 2026-12-31 | Level punya `name`, dan pola punya `members`, di luar tipe di plan.md | `name` untuk pembaca layar dan pendamping. `members` menentukan bentuk A, B, C tanpa mengubah engine. |
@@ -49,9 +49,15 @@
 | 2026-12-31 | Jari yang melenceng boleh kembali ke penanda tanpa diangkat | Lebih mudah bagi anak. Kemajuan tetap hanya bergerak dari titik terakhir, jadi tidak membuka jalan pintas. |
 | 2026-12-31 | Service worker ditulis sendiri, diisi oleh skrip setelah build | Tidak perlu dependency baru. Satu versi disimpan utuh atau tidak sama sekali. |
 | 2026-12-31 | Versi baru baru aktif saat app berada di beranda | Permainan yang sedang berjalan tidak terputus. |
-| 2026-12-31 | `pnpm run deploy` mem-build dulu, lalu deploy dengan `--skip-build` | Bila vinext yang mem-build, langkah service worker terlewat dan mode luring hilang. |
+| 2026-12-31 | `pnpm run deploy` selalu menjalankan `build:worker` dulu | Langkah service worker ada di sana. Bila terlewat, mode luring hilang. |
 | 2026-12-31 | Deretan avatar di beranda hanya muncul bila ada dua anak atau lebih; paling banyak enam | Dengan satu anak tidak ada yang perlu dipilih, dan beranda tetap sama dengan rancangan. |
 | 2026-12-31 | Hitungan menuju istirahat dipisah per anak | Kakak tidak menghabiskan giliran adiknya. |
+| 2026-12-31 | Adapter pindah dari vinext ke `@opennextjs/cloudflare` | Permintaan pemilik proyek. `pnpm dev` dan `pnpm build` kini memakai Next.js asli, bukan Vite. |
+| 2026-12-31 | `pnpm build` hanya untuk Next.js; `pnpm build:worker` membuat Worker dan service worker | OpenNext memanggil skrip `build` sendiri, jadi keduanya harus terpisah. |
+| 2026-12-31 | `nodeLinker: hoisted` di `pnpm-workspace.yaml` | OpenNext membuat ulang symlink dari `node_modules`, dan Windows menolaknya tanpa Developer Mode. |
+| 2026-12-31 | Cache halaman memakai aset statis, tanpa R2 | Semua halaman dibuat saat build, jadi tidak perlu penyimpanan tambahan. |
+| 2026-12-31 | Service worker menyimpan data halaman per potongan | Next.js asli meminta satu halaman dalam beberapa potongan. Daftarnya diambil dari hasil build. |
+| 2026-12-31 | `agentRules` dan `agentUpgrade` dimatikan di `next.config.ts` | Aturan proyek sudah ada di `CLAUDE.md`. Tanpa ini, `next dev` membuat `AGENTS.md` sendiri. |
 
 ## Catatan uji dengan anak
 

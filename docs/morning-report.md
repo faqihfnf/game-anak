@@ -52,7 +52,7 @@ Pakai **Create a merge commit**, bukan squash atau rebase. Branch-nya bertumpuk,
 
 Daftar lengkap beserta alasannya ada di `docs/progress.md`. Yang paling mungkin ingin kamu ubah:
 
-- **vinext, bukan OpenNext.** Cloudflare kini menganjurkan vinext sebagai cara bawaan, dan build-nya terbukti jalan di komputer ini. Risikonya: vinext masih beta. `pnpm build:next` tetap bersih, jadi kembali ke OpenNext tidak mengubah kode game. Mode luring perlu disesuaikan bila itu terjadi, karena skripnya membaca hasil build vinext.
+- **Adapter.** Semula vinext. Sesudah laporan ini ditulis, adapter dipindah ke OpenNext (`@opennextjs/cloudflare`), sehingga `pnpm dev` dan `pnpm build` memakai Next.js asli.
 - **Layar istirahat tidak bisa dilewati** lewat bar level, tombol ulangi, atau pindah game. Di prototipe bisa.
 - **"Selesai" di layar istirahat kembali ke beranda.** Di prototipe, tombol itu membuka level berikutnya.
 - **Kemajuan di tengah gambar tidak disimpan**, karena bentuk data di `plan.md` tidak punya tempat untuk itu.
@@ -61,13 +61,14 @@ Daftar lengkap beserta alasannya ada di `docs/progress.md`. Yang paling mungkin 
 ## Menjalankan app
 
 ```
-git switch phase-5-profiles-and-offline
+git switch main
+git pull
 pnpm install
-pnpm build
+pnpm build:worker
 pnpm preview          # http://localhost:3001, runtime Workers lokal
 ```
 
-Dari HP atau tablet di Wi-Fi yang sama: jalankan `pnpm preview --host`, lalu buka alamat "Network" bertanda Wi-Fi yang muncul di terminal. Mode luring dan pemasangan ke layar utama tidak jalan lewat cara ini, karena keduanya butuh HTTPS. Untuk itu, deploy dulu.
+Dari HP atau tablet di Wi-Fi yang sama: jalankan `pnpm preview --ip 0.0.0.0`, lalu buka `http://<alamat IP Wi-Fi komputer>:3001`. Mode luring dan pemasangan ke layar utama tidak jalan lewat cara ini, karena keduanya butuh HTTPS. Untuk itu, deploy dulu.
 
 Saat mengubah kode, pakai `pnpm dev` (http://localhost:3000). Bentuk goresan ada di http://localhost:3000/dev/glyphs.
 
