@@ -1,7 +1,7 @@
 import { ItemFace, ItemTile } from "@/components/comp.item-tile";
 import { itemLabel } from "@/content/items";
 import type { Item } from "@/content/types";
-import { CHOICE_SPOTS, choiceId } from "@/lib/engines/listen-pick";
+import { CHOICE_SPOTS, choiceId } from "@/lib/engines/choices";
 import type { ViewProps } from "./comp.play-board";
 import { shakeClass } from "./use-play-engine";
 

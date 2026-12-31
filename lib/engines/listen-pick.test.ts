@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { findGame } from "@/content/games";
 import type { ListenPickLevel } from "@/content/types";
+import { CHOICE_SPOTS, choiceId } from "./choices";
 import {
-  CHOICE_SPOTS,
-  choiceId,
   currentQuestion,
   listenPick,
   NEXT_QUESTION_MS,
