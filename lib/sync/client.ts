@@ -73,6 +73,7 @@ const send = (method: "POST" | "DELETE", url: string, body: object = {}): Promis
 async function exchange(): Promise<void> {
   const before = getFamily();
   if (!before || before.signedOut) return;
+  if (!navigator.onLine) return setFamily({ ...before, phase: "failed" });
   setFamily({ ...before, phase: "syncing" });
   let outcome: Partial<Family> = { phase: "failed" };
   try {
