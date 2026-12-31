@@ -1,6 +1,6 @@
 # Progres
 
-**Fase sekarang:** Fase 0 sampai 5 sudah di-merge. Adapter dipindah ke OpenNext di branch `switch-to-opennext`, menunggu merge. Fase 6 belum dimulai: menunggu persetujuan skema dan `.env` berisi `DATABASE_URL`.
+**Fase sekarang:** Fase 6 selesai ditulis di branch `phase-6-sync` dan menunggu merge. Belum pernah dijalankan di database Neon asli; langkahnya ada di `docs/sync.md`.
 
 ## Selesai
 
@@ -12,6 +12,8 @@
 - Fase 3: Lanjutkan pola, Hijaiyah cocokkan (belum diuji di perangkat asli). Level dengar hijaiyah tersembunyi menunggu rekaman.
 - Fase 4: Telusuri, 19 bentuk (belum diuji dengan jari sungguhan)
 - Fase 5: profil anak dan mode luring (belum dipasang di perangkat asli). Rekaman suara belum ada satu pun.
+- Adapter Cloudflare dipindah ke OpenNext
+- Fase 6: akun keluarga dan sinkron antarperangkat (diuji dengan Postgres lokal, belum dengan Neon atau perangkat asli)
 - Daftar rekaman: `docs/recording-list.md`
 
 ## Perlu keputusan
@@ -58,6 +60,13 @@
 | 2026-12-31 | Cache halaman memakai aset statis, tanpa R2 | Semua halaman dibuat saat build, jadi tidak perlu penyimpanan tambahan. |
 | 2026-12-31 | Service worker menyimpan data halaman per potongan | Next.js asli meminta satu halaman dalam beberapa potongan. Daftarnya diambil dari hasil build. |
 | 2026-12-31 | `agentRules` dan `agentUpgrade` dimatikan di `next.config.ts` | Aturan proyek sudah ada di `CLAUDE.md`. Tanpa ini, `next dev` membuat `AGENTS.md` sendiri. |
+| 2027-01-01 | Kolom tambahan: `failed_logins`, `locked_until`, `updated_at`, `deleted_at` | Mengunci login 15 menit setelah 10 kali salah, memakai nama yang terakhir diubah, dan mencegah anak yang dihapus muncul lagi dari perangkat lain. |
+| 2027-01-01 | Data di perangkat naik ke versi 2, dengan waktu tiap level selesai | Tanpa waktu, level lama tidak bisa dibedakan dari level setelah `resetAt`. Progres versi 1 diberi waktu saat app diperbarui. |
+| 2027-01-01 | Login dan sinkron memakai route `/api`, bukan Server Action | App yang tersimpan luring bisa lebih tua dari server. Alamat route tetap sama antarversi, sedangkan id Server Action bisa berubah. |
+| 2027-01-01 | Sinkron tanpa transaksi | Driver `neon-http` tidak punya transaksi interaktif. Setiap langkah hanya memajukan nilai, jadi aman diulang atau berselang-seling. |
+| 2027-01-01 | PBKDF2 SHA-256 dengan 100.000 putaran, kata sandi minimal 12 karakter | 100.000 adalah batas di Workers. Kata sandi panjang dan penguncian login menutup kekurangannya. |
+| 2027-01-01 | Migrasi dan pembuatan akun dijalankan pemilik proyek | Keduanya memakai kredensial. |
+| 2027-01-01 | Dependency baru: `drizzle-orm`, `@neondatabase/serverless`; untuk development `drizzle-kit` dan `@electric-sql/pglite` | ORM dan driver sesuai rencana, pembuat file migrasi, dan Postgres lokal untuk test. |
 
 ## Catatan uji dengan anak
 

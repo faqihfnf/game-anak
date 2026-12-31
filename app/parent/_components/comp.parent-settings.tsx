@@ -6,9 +6,11 @@ import { hasDeviceVoice, stopSpeaking, subscribeVoices } from "@/lib/audio/speak
 import { updateSaved } from "@/lib/storage/progress";
 import { activeProfile, withoutProgress, withSettings, type Settings } from "@/lib/storage/state";
 import { useSaved } from "@/lib/storage/use-saved";
+import { useFamily } from "@/lib/sync/use-family";
 
 export function ParentSettings() {
   const saved = useSaved();
+  const family = useFamily();
   const router = useRouter();
   const voice = useSyncExternalStore(subscribeVoices, hasDeviceVoice, () => true);
   const [confirming, setConfirming] = useState(false);
@@ -19,7 +21,7 @@ export function ParentSettings() {
   };
   const back = () => (window.history.length > 1 ? router.back() : router.push("/"));
   const child = saved && activeProfile(saved);
-  const finished = child?.done.length ?? 0;
+  const finished = Object.keys(child?.done ?? {}).length;
 
   return (
     <>
@@ -45,13 +47,16 @@ export function ParentSettings() {
       </button>
       {confirming ? (
         <div className="mt-4 rounded-tile bg-selected p-3">
-          <p className="mb-2">Hapus tanda selesai {child?.nickname} di {finished} level? Ini tidak bisa dibatalkan.</p>
+          <p className="mb-2">
+            Hapus tanda selesai {child?.nickname} di {finished} level{family && " di semua perangkat"}? Ini tidak bisa
+            dibatalkan.
+          </p>
           <div className="flex gap-2">
             <button
               type="button"
               className="min-h-12 flex-1 rounded-full border-2 border-ink"
               onClick={() => {
-                updateSaved(withoutProgress);
+                updateSaved((state) => withoutProgress(state, Date.now()));
                 setConfirming(false);
               }}
             >

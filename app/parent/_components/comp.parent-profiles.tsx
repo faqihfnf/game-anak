@@ -14,11 +14,13 @@ import {
   type Profile,
 } from "@/lib/storage/state";
 import { useSaved } from "@/lib/storage/use-saved";
+import { useFamily } from "@/lib/sync/use-family";
 
 const OUTLINE_BUTTON = "min-h-12 rounded-full border-2 border-ink px-4";
 
 export function ParentProfiles() {
   const saved = useSaved();
+  const family = useFamily();
   const [editingId, setEditingId] = useState<string | null>(null);
   if (!saved) return null;
   const { profiles } = saved;
@@ -26,7 +28,7 @@ export function ParentProfiles() {
   function add() {
     const id = newId();
     const free = AVATARS.find((avatar) => !profiles.some((profile) => profile.avatar === avatar.id)) ?? AVATARS[0];
-    updateSaved((state) => withProfile(state, { id, nickname: `Anak ${profiles.length + 1}`, avatar: free.id }));
+    updateSaved((state) => withProfile(state, { id, nickname: `Anak ${profiles.length + 1}`, avatar: free.id }, Date.now()));
     setEditingId(id);
   }
 
@@ -35,7 +37,9 @@ export function ParentProfiles() {
       <h2 id="profiles-title" className="mb-1 text-[20px] font-extrabold">
         Anak
       </h2>
-      <p className="mb-2">Cukup nama panggilan. Data hanya tersimpan di perangkat ini.</p>
+      <p className="mb-2">{family
+          ? "Cukup nama panggilan. Data tersimpan di perangkat ini dan di akun keluargamu."
+          : "Cukup nama panggilan. Data hanya tersimpan di perangkat ini."}</p>
       <ul className="grid gap-2">
         {profiles.map((profile) => (
           <li key={profile.id} className="rounded-tile bg-empty p-2">
@@ -46,7 +50,7 @@ export function ParentProfiles() {
                 <Avatar id={profile.avatar} className="size-12 flex-none" />
                 <p className="min-w-0 flex-1">
                   <span className="block truncate font-extrabold">{profile.nickname}</span>
-                  <span className="block text-[15px]">{profile.done.length} level selesai</span>
+                  <span className="block text-[15px]">{Object.keys(profile.done).length} level selesai</span>
                 </p>
                 <button
                   type="button"
@@ -73,13 +77,15 @@ export function ParentProfiles() {
 function ProfileEditor({ profile, canRemove, onClose }: { profile: Profile; canRemove: boolean; onClose: () => void }) {
   const [name, setName] = useState(profile.nickname);
   const [avatar, setAvatar] = useState(profile.avatar);
+  const family = useFamily();
   const [confirming, setConfirming] = useState(false);
 
   if (confirming) {
     return (
       <div className="p-1">
         <p className="mb-2">
-          Hapus {profile.nickname} dan {profile.done.length} level yang selesai? Ini tidak bisa dibatalkan.
+          Hapus {profile.nickname} dan {Object.keys(profile.done).length} level yang selesai{family && " di semua perangkat"}? Ini tidak bisa
+          dibatalkan.
         </p>
         <div className="flex gap-2">
           <button
@@ -106,7 +112,7 @@ function ProfileEditor({ profile, canRemove, onClose }: { profile: Profile; canR
       onSubmit={(event) => {
         event.preventDefault();
         const nickname = cleanNickname(name, profile.nickname);
-        updateSaved((state) => withProfileChange(state, profile.id, { nickname, avatar }));
+        updateSaved((state) => withProfileChange(state, profile.id, { nickname, avatar }, Date.now()));
         onClose();
       }}
     >

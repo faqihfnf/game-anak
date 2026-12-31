@@ -29,7 +29,7 @@ function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
   const router = useRouter();
   const { id: profileId, done } = activeProfile(saved);
   const levels = playableLevels(game.levels, hasClip);
-  const [level, setLevel] = useState<Level>(() => levels.find((each) => !done.includes(each.id)) ?? levels[0]!);
+  const [level, setLevel] = useState<Level>(() => levels.find((each) => !done[each.id]) ?? levels[0]!);
   const [round, setRound] = useState(0);
   const [resting, setResting] = useState(() => needsRest(profileId));
 
@@ -74,12 +74,12 @@ function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
           guide={saved.settings.guide}
           onComplete={() => {
             countLevel(profileId);
-            updateSaved((state) => withLevelDone(state, level.id));
+            updateSaved((state) => withLevelDone(state, level.id, Date.now()));
           }}
           onNext={() => open(levels[(levels.findIndex((each) => each.id === level.id) + 1) % levels.length]!)}
         />
       )}
-      <PlayShelf levels={levels} currentId={level.id} doneIds={done} onPick={open} />
+      <PlayShelf levels={levels} currentId={level.id} doneIds={Object.keys(done)} onPick={open} />
     </>
   );
 }

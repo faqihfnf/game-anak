@@ -10,7 +10,7 @@ export function HomeProfiles() {
   const saved = useSaved();
   if (!saved || saved.profiles.length < 2) return null;
   return (
-    <div role="group" aria-label="Siapa yang main?" className="flex flex-none justify-center gap-2 pb-3">
+    <div role="group" aria-label="Siapa yang main?" className="flex flex-none flex-wrap justify-center gap-2 pb-3">
       {saved.profiles.map(({ id, nickname, avatar }) => {
         const active = id === saved.activeProfileId;
         return (

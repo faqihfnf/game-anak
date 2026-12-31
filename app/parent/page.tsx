@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ParentFamily } from "./_components/comp.parent-family";
 import { ParentProfiles } from "./_components/comp.parent-profiles";
 import { ParentSettings } from "./_components/comp.parent-settings";
 
@@ -13,6 +14,7 @@ export default function ParentPage() {
           Dampingi dan sebutkan angkanya bersama. Anak boleh menarik garis atau mengetuk satu per satu.
         </p>
         <ParentProfiles />
+        <ParentFamily />
         <ParentSettings />
       </div>
     </main>
