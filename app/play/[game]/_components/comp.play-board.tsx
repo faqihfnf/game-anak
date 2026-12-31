@@ -2,8 +2,10 @@
 
 import { useRef, type ComponentType, type KeyboardEvent, type PointerEvent } from "react";
 import { MixedText } from "@/components/comp.mixed-text";
+import { sentence } from "@/content/speech";
 import type { Level } from "@/content/types";
 import type { BaseState, Engine, Point } from "@/lib/engines/types";
+import { useAudible } from "./use-audible";
 import { usePlayEngine, type Shake } from "./use-play-engine";
 
 export type ViewProps<S> = {
@@ -40,6 +42,7 @@ export function PlayBoard<L extends Level, S extends BaseState>({
   onNext,
 }: Props<L, S>) {
   const { state, shake, dispatch } = usePlayEngine(engine, level, onComplete);
+  const audible = useAudible(state.prompt);
   const svg = useRef<SVGSVGElement>(null);
   const activePointer = useRef<number | null>(null);
 
@@ -116,7 +119,7 @@ export function PlayBoard<L extends Level, S extends BaseState>({
       </svg>
       <div className="flex min-h-[62px] items-center justify-center gap-4 px-4 py-1.5 text-center text-[26px] font-extrabold leading-tight">
         <p aria-live="polite">
-          <MixedText>{state.caption}</MixedText>
+          <MixedText>{state.prompt && !audible ? `Bacakan: ${sentence(state.prompt)}` : state.caption}</MixedText>
         </p>
         {state.done && (
           <button
