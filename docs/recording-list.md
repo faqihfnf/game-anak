@@ -1,6 +1,6 @@
 # Daftar rekaman
 
-Semua suara yang bisa dipakai app: 63 file. App tetap jalan tanpa rekaman bahasa Indonesia, karena suara bawaan perangkat menggantikannya. Hijaiyah tidak punya pengganti.
+Semua suara yang bisa dipakai app: 66 file. App tetap jalan tanpa rekaman bahasa Indonesia, karena suara bawaan perangkat menggantikannya. Hijaiyah tidak punya pengganti.
 
 ## Yang didahulukan
 
@@ -106,6 +106,9 @@ Ucapkan nama hurufnya, bukan bunyinya dengan harakat.
 | Urutkan dari yang besar | `id/phrase-sort-down.mp3` |
 | Cari yang paling kecil | `id/phrase-find-smallest.mp3` |
 | Lalu apa? | `id/phrase-then-what.mp3` |
+| Ikuti garisnya | `id/phrase-follow-line.mp3` |
+| Mulai dari sini | `id/phrase-start-here.mp3` |
+| Lanjutkan dari sini | `id/phrase-go-on-here.mp3` |
 | Hebat! | `id/phrase-great.mp3` |
 | Hebat! Istirahat dulu, ya | `id/phrase-rest.mp3` |
 
