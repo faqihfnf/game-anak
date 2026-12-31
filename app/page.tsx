@@ -1,6 +1,7 @@
 import { ParentButton } from "@/components/comp.parent-button";
 import { GAMES } from "@/content/games";
 import { HomeGameTile } from "./_components/comp.home-game-tile";
+import { HomeProfiles } from "./_components/comp.home-profiles";
 
 export default function HomePage() {
   return (
@@ -9,7 +10,8 @@ export default function HomePage() {
         <h1 className="text-[25px] font-extrabold leading-tight">Main apa hari ini?</h1>
         <ParentButton />
       </header>
-      <ul className="grid flex-1 auto-rows-[minmax(132px,1fr)] grid-cols-2 gap-3 landscape:md:grid-cols-4">
+      <HomeProfiles />
+      <ul className="grid flex-1 auto-rows-[minmax(116px,1fr)] grid-cols-2 gap-3 landscape:md:grid-cols-4">
         {GAMES.map((game) => (
           <li key={game.id} className="last:col-span-2">
             <HomeGameTile game={game} />
