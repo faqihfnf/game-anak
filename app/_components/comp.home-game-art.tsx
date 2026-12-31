@@ -54,16 +54,19 @@ const ART: Record<GameId, ReactNode> = {
 
 export function HomeGameArt({ id }: { id: GameId }) {
   return (
-    <svg
-      viewBox="0 0 120 80"
-      aria-hidden="true"
-      className="h-0 min-h-0 w-[70%] max-w-[190px] flex-1 overflow-visible"
-      fill="none"
-      stroke="#fff"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {ART[id]}
-    </svg>
+    // Absolute, so the drawing never pushes the row taller than its share of the screen.
+    <div className="relative min-h-0 w-full flex-1">
+      <svg
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+        className="absolute inset-0 m-auto h-full max-h-[130px] w-[72%] overflow-visible"
+        fill="none"
+        stroke="#fff"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {ART[id]}
+      </svg>
+    </div>
   );
 }
