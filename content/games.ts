@@ -6,7 +6,7 @@ export const GAMES: Game[] = [
     id: "connect-dots",
     name: "Sambung titik",
     color: "var(--game-connect-dots)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "dots-house", engine: "connect-dots", tag: "5", name: "Rumah, 5 titik", pictureId: "house" },
       { id: "dots-gem", engine: "connect-dots", tag: "5", name: "Permata, 5 titik", pictureId: "gem" },
@@ -20,7 +20,7 @@ export const GAMES: Game[] = [
     id: "match",
     name: "Cocokkan",
     color: "var(--game-match)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "match-number-3", engine: "match", tag: "1–3", name: "Angka 1 sampai 3", values: ["1", "2", "3"], rows: 3, left: "number", right: "number" },
       { id: "match-number-5", engine: "match", tag: "1–5", name: "Angka 1 sampai 5", values: ["1", "2", "3", "4", "5"], rows: 4, left: "number", right: "number" },
