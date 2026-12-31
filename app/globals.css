@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("/fonts/baloo-2-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Baloo 2";
+  src: url("/fonts/baloo-2-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/amiri-arabic-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme reference inline {
+  --color-table: var(--color-table);
+  --color-table-edge: var(--color-table-edge);
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-action: var(--color-action);
+  --color-action-edge: var(--color-action-edge);
+  --color-done: var(--color-done);
+  --color-selected: var(--color-selected);
+  --color-empty: var(--color-empty);
+  --color-empty-line: var(--color-empty-line);
+  --color-guide: var(--color-guide);
+  --font-ui: var(--font-ui);
+  --font-arabic: var(--font-arabic);
+  --radius-tile: var(--radius-tile);
+  --radius-sheet: var(--radius-sheet);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--color-table);
+    color: var(--color-ink);
+    color-scheme: light;
+    font: 600 17px/1.4 var(--font-ui);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

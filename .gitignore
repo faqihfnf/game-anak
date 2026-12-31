@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+.open-next/
+.vinext/
+.wrangler/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+cloudflare-env.d.ts
+
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars*
+
+# tooling
+.vercel/
+.DS_Store
+*.log
+test-results/
+.cloudflare/
