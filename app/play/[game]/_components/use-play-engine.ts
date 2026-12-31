@@ -11,6 +11,9 @@ export type Shake = { ids: readonly string[]; turn: number };
 export const shakeClass = (shake: Shake, id: string): string =>
   shake.ids.includes(id) ? `shake-${shake.turn % 2}` : "";
 
+/** Some devices never report the end of speech; the game must go on anyway. */
+const SPEECH_LIMIT_MS = 9000;
+
 const soundOn = () => getSaved().settings.sound;
 
 /** Runs one level: keeps its state, and turns the engine's effects into sound, motion and timers. */
@@ -22,21 +25,30 @@ export function usePlayEngine<L extends Level, S extends BaseState>(
   const [state, setState] = useState(() => engine.init(level, Math.random));
   const [shake, setShake] = useState<Shake>({ ids: [], turn: 0 });
   const live = useRef(state);
+  const mounted = useRef(false);
   const timer = useRef<number | undefined>(undefined);
+  const speech = useRef<Promise<void>>(Promise.resolve());
 
   // One level per mount: the board is keyed by level, so leaving it drops the pending timer.
   useEffect(() => {
+    mounted.current = true;
     if (soundOn()) void speak(engine.intro(live.current));
     return () => {
+      mounted.current = false;
       window.clearTimeout(timer.current);
       stopSpeaking();
     };
   }, [engine]);
 
+  function wait(ms: number) {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => dispatch({ type: "timer" }), ms);
+  }
+
   function run(effect: Effect) {
     switch (effect.type) {
       case "speak":
-        if (soundOn()) void speak(effect.items);
+        if (soundOn()) speech.current = speak(effect.items);
         break;
       case "tone":
         if (soundOn()) playTone(effect.step);
@@ -45,8 +57,18 @@ export function usePlayEngine<L extends Level, S extends BaseState>(
         setShake((previous) => ({ ids: effect.itemIds, turn: previous.turn + 1 }));
         break;
       case "timer":
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => dispatch({ type: "timer" }), effect.ms);
+        if (!effect.afterSpeech || !soundOn()) {
+          wait(effect.ms);
+          break;
+        }
+        wait(SPEECH_LIMIT_MS);
+        {
+          const limit = timer.current;
+          // Leaving the level clears or replaces the limit, and then the end of speech means nothing.
+          void speech.current.then(() => {
+            if (mounted.current && timer.current === limit) wait(effect.ms);
+          });
+        }
         break;
       case "complete":
         if (soundOn()) playFinishTune();
