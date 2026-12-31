@@ -22,6 +22,8 @@ export type Effect =
 export type BaseState = {
   /** Line under the board, for the adult. */
   caption: string;
+  /** Question the child must hear. Without sound the board shows it for the adult to read. */
+  prompt?: SpeakItem[];
   done: boolean;
 };
 
