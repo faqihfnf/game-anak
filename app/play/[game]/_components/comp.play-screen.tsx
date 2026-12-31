@@ -27,11 +27,11 @@ export function PlayScreen({ game }: { game: Game }) {
 /** Browser only: levels are shuffled, so they cannot be part of the prerendered page. */
 function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
   const router = useRouter();
-  const { done } = activeProfile(saved);
+  const { id: profileId, done } = activeProfile(saved);
   const levels = playableLevels(game.levels, hasClip);
   const [level, setLevel] = useState<Level>(() => levels.find((each) => !done.includes(each.id)) ?? levels[0]!);
   const [round, setRound] = useState(0);
-  const [resting, setResting] = useState(needsRest);
+  const [resting, setResting] = useState(() => needsRest(profileId));
 
   // Touch counts as a user gesture only when it ends, a mouse when it starts.
   useEffect(() => {
@@ -44,11 +44,11 @@ function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
     stopSpeaking();
     setLevel(next);
     setRound((value) => value + 1);
-    setResting(needsRest());
+    setResting(needsRest(profileId));
   }
 
   function leaveRest() {
-    endRest();
+    endRest(profileId);
     setResting(false);
   }
 
@@ -73,7 +73,7 @@ function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
           level={level}
           guide={saved.settings.guide}
           onComplete={() => {
-            countLevel();
+            countLevel(profileId);
             updateSaved((state) => withLevelDone(state, level.id));
           }}
           onNext={() => open(levels[(levels.findIndex((each) => each.id === level.id) + 1) % levels.length]!)}

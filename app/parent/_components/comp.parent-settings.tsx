@@ -18,10 +18,12 @@ export function ParentSettings() {
     if (next.sound === false) stopSpeaking();
   };
   const back = () => (window.history.length > 1 ? router.back() : router.push("/"));
-  const finished = saved ? activeProfile(saved).done.length : 0;
+  const child = saved && activeProfile(saved);
+  const finished = child?.done.length ?? 0;
 
   return (
     <>
+      <h2 className="text-[20px] font-extrabold">Permainan</h2>
       <Toggle label="Suara" checked={saved?.settings.sound ?? true} onChange={(sound) => change({ sound })} />
       <Toggle
         label="Tandai titik berikutnya (Sambung titik)"
@@ -43,7 +45,7 @@ export function ParentSettings() {
       </button>
       {confirming ? (
         <div className="mt-4 rounded-tile bg-selected p-3">
-          <p className="mb-2">Hapus tanda selesai di {finished} level? Ini tidak bisa dibatalkan.</p>
+          <p className="mb-2">Hapus tanda selesai {child?.nickname} di {finished} level? Ini tidak bisa dibatalkan.</p>
           <div className="flex gap-2">
             <button
               type="button"
@@ -67,7 +69,7 @@ export function ParentSettings() {
           onClick={() => setConfirming(true)}
           className="mt-2 min-h-12 w-full underline disabled:no-underline disabled:opacity-60"
         >
-          {finished === 0 ? "Belum ada progres" : "Hapus progres"}
+          {finished === 0 ? "Belum ada progres" : `Hapus progres ${child?.nickname}`}
         </button>
       )}
     </>

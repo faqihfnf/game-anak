@@ -16,6 +16,7 @@ Kalimat seperti "Itu lima. Cari angka tiga" disusun dari beberapa file. Rekaman 
 - Ruangan tenang, jarak ke mikrofon tetap, suara ramah dan pelan.
 - Format MP3, mono. Potong bagian hening di awal dan akhir sampai tersisa sekitar 0,1 detik.
 - Samakan kerasnya antar file.
+- Setelah file ditaruh, jalankan `pnpm recordings` lalu `pnpm test`. Test gagal bila ada nama yang salah ketik.
 - Nama file harus persis seperti di tabel, huruf kecil semua.
 
 ## Hijaiyah, simpan di `public/audio/ar/`

@@ -53,6 +53,10 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
   }
+  input {
+    -webkit-user-select: text;
+    user-select: text;
+  }
   button,
   a {
     touch-action: manipulation;

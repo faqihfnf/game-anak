@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ParentProfiles } from "./_components/comp.parent-profiles";
 import { ParentSettings } from "./_components/comp.parent-settings";
 
 export const metadata: Metadata = { title: "Untuk orang tua" };
@@ -11,6 +12,7 @@ export default function ParentPage() {
         <p className="mb-3">
           Dampingi dan sebutkan angkanya bersama. Anak boleh menarik garis atau mengetuk satu per satu.
         </p>
+        <ParentProfiles />
         <ParentSettings />
       </div>
     </main>

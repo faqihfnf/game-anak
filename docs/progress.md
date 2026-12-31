@@ -1,6 +1,6 @@
 # Progres
 
-**Fase sekarang:** 5 (Fase 0 sampai 4 menunggu merge)
+**Fase sekarang:** Fase 0 sampai 5 selesai ditulis dan menunggu merge. Fase 6 belum dimulai.
 
 ## Selesai
 
@@ -11,6 +11,7 @@
 - Fase 2: Dengar pilih, Urutkan (belum diuji di perangkat asli)
 - Fase 3: Lanjutkan pola, Hijaiyah cocokkan (belum diuji di perangkat asli). Level dengar hijaiyah tersembunyi menunggu rekaman.
 - Fase 4: Telusuri, 19 bentuk (belum diuji dengan jari sungguhan)
+- Fase 5: profil anak dan mode luring (belum dipasang di perangkat asli). Rekaman suara belum ada satu pun.
 - Daftar rekaman: `docs/recording-list.md`
 
 ## Perlu keputusan
@@ -46,6 +47,11 @@
 | 2026-12-31 | Bentuk glyph dipakai apa adanya dari games.md, tanpa menunggu pemeriksaan | Sesuai arahan sesi ini. Semua 19 bentuk sudah dilihat di halaman pratinjau dan terbaca jelas, tetapi urutan goresannya belum dicek dengan cara sekolah. |
 | 2026-12-31 | Menyentuh jauh dari penanda: penanda bergoyang, lalu "Mulai dari sini" atau "Lanjutkan dari sini" | Aturan produk 2 meminta goyangan dan petunjuk ucapan. |
 | 2026-12-31 | Jari yang melenceng boleh kembali ke penanda tanpa diangkat | Lebih mudah bagi anak. Kemajuan tetap hanya bergerak dari titik terakhir, jadi tidak membuka jalan pintas. |
+| 2026-12-31 | Service worker ditulis sendiri, diisi oleh skrip setelah build | Tidak perlu dependency baru. Satu versi disimpan utuh atau tidak sama sekali. |
+| 2026-12-31 | Versi baru baru aktif saat app berada di beranda | Permainan yang sedang berjalan tidak terputus. |
+| 2026-12-31 | `pnpm run deploy` mem-build dulu, lalu deploy dengan `--skip-build` | Bila vinext yang mem-build, langkah service worker terlewat dan mode luring hilang. |
+| 2026-12-31 | Deretan avatar di beranda hanya muncul bila ada dua anak atau lebih; paling banyak enam | Dengan satu anak tidak ada yang perlu dipilih, dan beranda tetap sama dengan rancangan. |
+| 2026-12-31 | Hitungan menuju istirahat dipisah per anak | Kakak tidak menghabiskan giliran adiknya. |
 
 ## Catatan uji dengan anak
 
@@ -107,3 +113,17 @@ Uji di HP dan tablet asli:
 1. Telusuri 8 dan 3 dengan jari anak. Bila garis sering berhenti, naikkan `reach` dan `stray` sedikit demi sedikit.
 2. Goreskan cepat; garis tidak boleh tertinggal lalu macet.
 3. Angkat jari di tengah goresan, lalu lanjutkan dari penanda.
+
+### 2026-12-31, Fase 5
+
+- Mode luring diuji dengan server benar-benar dimatikan: beranda, ketujuh game, dan rekaman tetap jalan.
+- Pembaruan versi diuji dengan dua build berbeda: progres tetap ada, cache lama terhapus, dan permainan yang sedang terbuka tidak terputus.
+- Jalur rekaman diuji dengan empat nada sementara, lalu dihapus. `public/audio` belum ada isinya.
+
+Menambah rekaman: taruh file sesuai `docs/recording-list.md`, lalu jalankan `pnpm build`. Commit file suaranya bersama `content/recordings.ts` yang ikut berubah.
+
+Uji di HP dan tablet asli (setelah deploy, karena service worker butuh HTTPS):
+
+1. Pasang ke layar utama, buka, nyalakan mode pesawat, lalu buka lagi dan mainkan semua game.
+2. Deploy versi baru, buka app, kembali ke beranda; versi baru harus muncul dan progres tetap ada.
+3. Di iPhone atau iPad, periksa ikon, bilah atas, dan suara setelah app dipasang.
