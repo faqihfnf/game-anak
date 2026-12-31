@@ -104,6 +104,9 @@
     animation: pop 0.55s cubic-bezier(0.3, 1.6, 0.6, 1);
     transform-origin: 200px 200px;
   }
+  .hop {
+    animation: hop 0.45s ease-out backwards;
+  }
   /* Two identical names, so a second mistake in a row restarts the motion. */
   .shake-0 {
     animation: shake-0 0.45s;
@@ -122,6 +125,11 @@
   from {
     transform: scale(0.8);
     opacity: 0.2;
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-20px);
   }
 }
 @keyframes shake-0 {

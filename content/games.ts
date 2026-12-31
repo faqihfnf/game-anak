@@ -48,7 +48,7 @@ export const GAMES: Game[] = [
     id: "listen-pick",
     name: "Dengar, pilih",
     color: "var(--game-listen-pick)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "listen-number-3", engine: "listen-pick", tag: "1–3", name: "Angka 1 sampai 3", kind: "number", values: ["1", "2", "3"], rounds: 5 },
       { id: "listen-number-5", engine: "listen-pick", tag: "1–5", name: "Angka 1 sampai 5", kind: "number", values: ["1", "2", "3", "4", "5"], rounds: 5 },
@@ -62,7 +62,7 @@ export const GAMES: Game[] = [
     id: "order",
     name: "Urutkan",
     color: "var(--game-order)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "order-3", engine: "order", tag: "1–3", name: "Angka 1 sampai 3", mode: "number", values: [1, 2, 3], direction: "asc" },
       { id: "order-5", engine: "order", tag: "1–5", name: "Angka 1 sampai 5", mode: "number", values: [1, 2, 3, 4, 5], direction: "asc" },

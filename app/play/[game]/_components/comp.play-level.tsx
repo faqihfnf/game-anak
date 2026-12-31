@@ -1,9 +1,13 @@
 import type { Level } from "@/content/types";
 import { connectDots } from "@/lib/engines/connect-dots";
+import { listenPick } from "@/lib/engines/listen-pick";
 import { match } from "@/lib/engines/match";
+import { order } from "@/lib/engines/order";
 import { PlayBoard } from "./comp.play-board";
 import { PlayDots } from "./comp.play-dots";
+import { PlayListen } from "./comp.play-listen";
 import { PlayMatch } from "./comp.play-match";
+import { PlayOrder } from "./comp.play-order";
 
 type Props = { level: Level; guide: boolean; onComplete: () => void; onNext: () => void };
 
@@ -14,6 +18,10 @@ export function PlayLevel({ level, ...rest }: Props) {
       return <PlayBoard engine={connectDots} View={PlayDots} level={level} {...rest} />;
     case "match":
       return <PlayBoard engine={match} View={PlayMatch} level={level} {...rest} />;
+    case "listen-pick":
+      return <PlayBoard engine={listenPick} View={PlayListen} level={level} {...rest} />;
+    case "order":
+      return <PlayBoard engine={order} View={PlayOrder} level={level} {...rest} />;
     default:
       return null;
   }
