@@ -38,6 +38,6 @@ describe("item voices", () => {
   });
 
   it("never lets a device voice read hijaiyah", () => {
-    expect(itemVoice({ kind: "hijaiyah", value: "ح" })).toEqual({ clip: "ar/hha", text: "hha", allowDeviceVoice: false });
+    expect(itemVoice({ kind: "hijaiyah", value: "ح" })).toEqual({ clip: "ar/hha", text: "ha", allowDeviceVoice: false });
   });
 });

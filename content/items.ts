@@ -6,12 +6,15 @@ const LETTER_NAMES: Record<string, string> = {
   A: "a", B: "be", C: "ce", D: "de", E: "e", G: "ge", H: "ha", I: "i", L: "el", O: "o", T: "te", U: "u",
 };
 
-/** `hha` is ح, so it is never mixed up with ه. */
-export const HIJAIYAH: Record<string, string> = {
+/** Recording names. */
+const HIJAIYAH_CLIPS: Record<string, string> = {
   ا: "alif", ب: "ba", ت: "ta", ث: "tsa",
   ج: "jim", ح: "hha", خ: "kho", د: "dal",
   ذ: "dzal", ر: "ro", ز: "zai", س: "sin",
 };
+
+/** The file of ح is `hha` so it is never mixed up with ه; its name on screen is still "ha". */
+const HIJAIYAH_NAMES: Record<string, string> = { ...HIJAIYAH_CLIPS, ح: "ha" };
 
 export type ItemVoice = {
   /** Path below public/audio, without extension. */
@@ -39,10 +42,12 @@ export function itemVoice({ kind, value }: Item): ItemVoice {
       return { clip: `id/color-${value}`, text: value, allowDeviceVoice: true };
     case "shape":
       return { clip: `id/shape-${value}`, text: value, allowDeviceVoice: true };
-    case "hijaiyah": {
-      const name = known(HIJAIYAH, value);
-      return { clip: `ar/${name}`, text: name, allowDeviceVoice: false };
-    }
+    case "hijaiyah":
+      return {
+        clip: `ar/${known(HIJAIYAH_CLIPS, value)}`,
+        text: known(HIJAIYAH_NAMES, value),
+        allowDeviceVoice: false,
+      };
   }
 }
 
