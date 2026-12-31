@@ -44,6 +44,7 @@ export function PlayOrder({ state, shake, control }: ViewProps<OrderState>) {
                   width={placed ? 66 : CARD.width}
                   height={placed ? 78 : CARD.height}
                   selected={held}
+                  lockedWidth={5}
                   lockedColor={placed ? "var(--game-order)" : undefined}
                 >
                   {state.mode === "size" ? (

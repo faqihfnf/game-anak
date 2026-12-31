@@ -83,11 +83,12 @@ type TileProps = {
   height: number;
   /** Outline once the tile is part of the answer. */
   lockedColor?: string;
+  lockedWidth?: number;
   selected?: boolean;
   children: ReactNode;
 };
 
-export function ItemTile({ width, height, lockedColor, selected = false, children }: TileProps) {
+export function ItemTile({ width, height, lockedColor, lockedWidth = 7, selected = false, children }: TileProps) {
   return (
     <>
       <rect
@@ -98,7 +99,7 @@ export function ItemTile({ width, height, lockedColor, selected = false, childre
         rx="20"
         fill={selected ? "var(--color-selected)" : "#fff"}
         stroke={lockedColor ?? (selected ? "var(--color-action)" : "var(--color-ink)")}
-        strokeWidth={lockedColor || selected ? 7 : 4}
+        strokeWidth={lockedColor ? lockedWidth : selected ? 7 : 4}
       />
       {children}
     </>
