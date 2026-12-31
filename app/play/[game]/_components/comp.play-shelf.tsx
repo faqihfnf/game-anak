@@ -33,7 +33,7 @@ function LevelFace({ level, done }: { level: Level; done: boolean }) {
     );
   }
   return (
-    <span aria-hidden="true" className="whitespace-nowrap text-[clamp(12px,3.6vw,15px)] font-extrabold leading-none">
+    <span aria-hidden="true" className="whitespace-nowrap text-[clamp(10px,3.3vw,15px)] wide:text-[16px] font-extrabold leading-none">
       <MixedText>{level.tag}</MixedText>
     </span>
   );
@@ -62,7 +62,7 @@ export function PlayShelf({ levels, currentId, doneIds, onPick }: Props) {
             aria-label={`${level.name}${done ? ", selesai" : ""}`}
             aria-current={current}
             onClick={() => onPick(level)}
-            className={`grid aspect-square place-items-center rounded-[14px] border-4 p-0.5 wide:aspect-auto wide:h-[clamp(44px,13vh,88px)] ${done ? "bg-done" : "bg-paper"} ${current ? "border-action" : "border-transparent"}`}
+            className={`grid aspect-square place-items-center rounded-[14px] border-4 wide:aspect-auto wide:h-[clamp(44px,13vh,88px)] ${done ? "bg-done" : "bg-paper"} ${current ? "border-action" : "border-transparent"}`}
           >
             <LevelFace level={level} done={done} />
           </button>
