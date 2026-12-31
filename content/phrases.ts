@@ -11,6 +11,7 @@ export const PHRASES = {
   "sort-up": "Urutkan dari yang kecil",
   "sort-down": "Urutkan dari yang besar",
   "find-smallest": "Cari yang paling kecil",
+  "then-what": "Lalu apa?",
   great: "Hebat!",
   rest: "Hebat! Istirahat dulu, ya",
 } as const;
