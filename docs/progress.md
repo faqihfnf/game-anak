@@ -1,6 +1,6 @@
 # Progres
 
-**Fase sekarang:** 2 (Fase 0 dan 1 menunggu merge)
+**Fase sekarang:** 3 (Fase 0 sampai 2 menunggu merge)
 
 ## Selesai
 
@@ -8,6 +8,7 @@
 - Rancangan layar ketujuh game
 - Fase 0: fondasi, tema, konten level, beranda, build dan preview lokal Workers (belum deploy)
 - Fase 1: Sambung titik, Cocokkan, audio, penyimpanan, layar istirahat, halaman orang tua (belum diuji di perangkat asli)
+- Fase 2: Dengar pilih, Urutkan (belum diuji di perangkat asli)
 
 ## Perlu keputusan
 
@@ -30,6 +31,9 @@
 | 2026-12-31 | "Selesai" di layar istirahat kembali ke beranda | Di prototipe, kedua tombol sama-sama membuka level berikutnya. |
 | 2026-12-31 | Kemajuan di tengah gambar tidak disimpan | `SavedState` di plan.md tidak punya tempat untuk itu. Game terbuka di level pertama yang belum selesai. |
 | 2026-12-31 | Hapus progres meminta konfirmasi | Tindakan ini tidak bisa dibatalkan. |
+| 2026-12-31 | Soal Dengar pilih hanya menyebut nama ("tiga"), tanpa "Cari" | Kalimat terpendek paling mudah ditangkap anak, dan cukup satu rekaman per soal. |
+| 2026-12-31 | Kartu Urutkan punya tempat asal tetap; lima kartu disusun dua baris | Kartu yang salah selalu kembali ke tempat yang sama, dan ukurannya tetap besar untuk jari anak. Di rancangan, kartu tampak ditata ulang. |
+| 2026-12-31 | Kartu yang dilepas di luar daerah slot kembali tanpa petunjuk | Itu belum menjawab, jadi tidak dianggap salah. |
 
 ## Catatan uji dengan anak
 
@@ -56,3 +60,15 @@ Uji di HP dan tablet asli:
 4. Dengarkan nama angka dan huruf dalam suara Indonesia bawaan perangkat.
 5. Tahan tombol orang tua 2 detik di layar sentuh; menu tekan-lama browser tidak boleh muncul.
 6. Putar tablet saat bermain; papan harus pindah ke kiri tanpa terpotong.
+
+### 2026-12-31, Fase 2
+
+- Diuji di Chrome otomatis dengan suara Indonesia tiruan dan tanpa suara Indonesia. Tanpa suara, baris "Bacakan: tiga" muncul dan level bisa selesai.
+- Jeda antarsoal terbukti batal saat pindah level.
+
+Uji di HP dan tablet asli:
+
+1. Dengar pilih: soal terdengar tiap kali muncul, dan tombol pengeras suara mengulanginya.
+2. Matikan "Suara" di pengaturan; baris "Bacakan: ..." harus muncul.
+3. Urutkan: tarik kartu cepat ke slot, dan ketuk kartu tanpa menarik.
+4. Level apel: apakah anak bisa membedakan keempat ukuran tanpa bantuan.
