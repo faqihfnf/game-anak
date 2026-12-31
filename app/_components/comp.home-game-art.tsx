@@ -57,7 +57,7 @@ export function HomeGameArt({ id }: { id: GameId }) {
     <svg
       viewBox="0 0 120 80"
       aria-hidden="true"
-      className="min-h-0 w-[70%] max-w-[150px] flex-1 overflow-visible"
+      className="h-0 min-h-0 w-[70%] max-w-[190px] flex-1 overflow-visible"
       fill="none"
       stroke="#fff"
       strokeLinecap="round"
