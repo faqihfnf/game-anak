@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { playableLevels } from "@/content/clips";
 import type { Game, Level } from "@/content/types";
-import { stopSpeaking, unlockAudio } from "@/lib/audio/speak";
+import { hasClip, stopSpeaking, unlockAudio } from "@/lib/audio/speak";
 import { updateSaved } from "@/lib/storage/progress";
 import { countLevel, endRest, needsRest } from "@/lib/storage/session";
 import { activeProfile, withLevelDone, type SavedState } from "@/lib/storage/state";
@@ -27,7 +28,7 @@ export function PlayScreen({ game }: { game: Game }) {
 function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
   const router = useRouter();
   const { done } = activeProfile(saved);
-  const { levels } = game;
+  const levels = playableLevels(game.levels, hasClip);
   const [level, setLevel] = useState<Level>(() => levels.find((each) => !done.includes(each.id)) ?? levels[0]!);
   const [round, setRound] = useState(0);
   const [resting, setResting] = useState(needsRest);
@@ -75,7 +76,7 @@ function PlayStage({ game, saved }: { game: Game; saved: SavedState }) {
             countLevel();
             updateSaved((state) => withLevelDone(state, level.id));
           }}
-          onNext={() => open(levels[(levels.indexOf(level) + 1) % levels.length]!)}
+          onNext={() => open(levels[(levels.findIndex((each) => each.id === level.id) + 1) % levels.length]!)}
         />
       )}
       <PlayShelf levels={levels} currentId={level.id} doneIds={done} onPick={open} />

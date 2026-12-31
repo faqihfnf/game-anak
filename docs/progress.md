@@ -1,6 +1,6 @@
 # Progres
 
-**Fase sekarang:** 3 (Fase 0 sampai 2 menunggu merge)
+**Fase sekarang:** 4 (Fase 0 sampai 3 menunggu merge)
 
 ## Selesai
 
@@ -9,6 +9,8 @@
 - Fase 0: fondasi, tema, konten level, beranda, build dan preview lokal Workers (belum deploy)
 - Fase 1: Sambung titik, Cocokkan, audio, penyimpanan, layar istirahat, halaman orang tua (belum diuji di perangkat asli)
 - Fase 2: Dengar pilih, Urutkan (belum diuji di perangkat asli)
+- Fase 3: Lanjutkan pola, Hijaiyah cocokkan (belum diuji di perangkat asli). Level dengar hijaiyah tersembunyi menunggu rekaman.
+- Daftar rekaman: `docs/recording-list.md`
 
 ## Perlu keputusan
 
@@ -34,6 +36,11 @@
 | 2026-12-31 | Soal Dengar pilih hanya menyebut nama ("tiga"), tanpa "Cari" | Kalimat terpendek paling mudah ditangkap anak, dan cukup satu rekaman per soal. |
 | 2026-12-31 | Kartu Urutkan punya tempat asal tetap; lima kartu disusun dua baris | Kartu yang salah selalu kembali ke tempat yang sama, dan ukurannya tetap besar untuk jari anak. Di rancangan, kartu tampak ditata ulang. |
 | 2026-12-31 | Kartu yang dilepas di luar daerah slot kembali tanpa petunjuk | Itu belum menjawab, jadi tidak dianggap salah. |
+| 2026-12-31 | Pola selalu dimulai dari awal unit; yang ditukar tiap soal adalah bentuk yang menjadi A, B, C | Dengan lima elemen terlihat, tanpa penukaran jawabannya selalu bentuk yang sama. |
+| 2026-12-31 | Soal pola berikutnya menunggu pola selesai diucapkan (batas 9 detik) | Jeda tetap 0,7 detik akan memotong ucapan enam elemen. Batasnya ada supaya game tidak macet di perangkat yang tidak melaporkan akhir ucapan. |
+| 2026-12-31 | Mengetuk baris pola mengulang ucapannya | Setara tombol pengeras suara di Dengar pilih. |
+| 2026-12-31 | Angka 11 bisa muncul sebagai pengecoh saat jawabannya 10 | Aturannya "dua angka tetangga", dan batas 10 hanya untuk jawaban. |
+| 2026-12-31 | Di layar, ح ditulis "ha"; file rekamannya tetap `hha` | `hha` hanya pembeda nama file, dan membingungkan bila dibaca pendamping. |
 
 ## Catatan uji dengan anak
 
@@ -72,3 +79,13 @@ Uji di HP dan tablet asli:
 2. Matikan "Suara" di pengaturan; baris "Bacakan: ..." harus muncul.
 3. Urutkan: tarik kartu cepat ke slot, dan ketuk kartu tanpa menarik.
 4. Level apel: apakah anak bisa membedakan keempat ukuran tanpa bantuan.
+
+### 2026-12-31, Fase 3
+
+- Test membuktikan setiap soal pola punya tepat satu jawaban benar: semua panjang ulangan yang cocok dengan baris menghasilkan jawaban yang sama.
+- Tidak ada huruf hijaiyah yang dikirim ke suara mesin; ini diperiksa di unit test dan di browser.
+
+Uji di HP dan tablet asli:
+
+1. Lanjutkan pola: apakah ucapan enam bentuk terasa terlalu lama untuk anak.
+2. Hijaiyah: apakah titik pada ب ت ث cukup jelas di layar HP.

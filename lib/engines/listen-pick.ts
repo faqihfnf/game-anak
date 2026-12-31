@@ -1,19 +1,12 @@
 import { itemVoice } from "@/content/items";
 import type { Item, ListenPickLevel } from "@/content/types";
-import { insideBox } from "./geometry";
+import { choiceAt, choiceId, CHOICES } from "./choices";
 import { shuffle } from "./shuffle";
-import { type BaseState, type Engine, type Point, type Step, still } from "./types";
+import { type BaseState, type Engine, type Step, still } from "./types";
 
 export const NEXT_QUESTION_MS = 700;
-const CHOICES = 3;
 export const SPEAKER = { x: 200, y: 105, radius: 50 };
 export const SPEAKER_ID = "speaker";
-export const choiceId = (index: number): string => `choice-${index}`;
-/** Centers of the three answer tiles, also used by the pattern game. */
-export const CHOICE_SPOTS: readonly Point[] = [74, 200, 326].map((x) => ({ x, y: 284 }));
-
-/** Index of the answer tile under the finger, or -1. */
-export const choiceAt = (point: Point): number => CHOICE_SPOTS.findIndex((spot) => insideBox(spot, 62, 70, point));
 
 export type Question = { target: Item; choices: readonly Item[] };
 

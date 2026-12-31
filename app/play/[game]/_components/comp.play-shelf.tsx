@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Apple } from "@/components/comp.item-tile";
 import { MixedText } from "@/components/comp.mixed-text";
 import { PICTURES } from "@/content/pictures";
@@ -50,7 +51,8 @@ export function PlayShelf({ levels, currentId, doneIds, onPick }: Props) {
   return (
     <nav
       aria-label="Pilih tingkat"
-      className="grid grid-cols-[repeat(6,minmax(0,76px))] justify-center gap-[clamp(5px,2vw,8px)] bg-table-edge px-3 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))] wide:mr-3 wide:mb-3 wide:grid-cols-3 wide:rounded-sheet wide:p-3"
+      style={{ "--levels": levels.length } as CSSProperties}
+      className="grid grid-cols-[repeat(var(--levels),minmax(0,76px))] justify-center gap-[clamp(5px,2vw,8px)] bg-table-edge px-3 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))] wide:mr-3 wide:mb-3 wide:grid-cols-3 wide:rounded-sheet wide:p-3"
     >
       {levels.map((level) => {
         const done = doneIds.includes(level.id);

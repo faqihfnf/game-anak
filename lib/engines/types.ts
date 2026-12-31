@@ -15,8 +15,11 @@ export type Effect =
   | { type: "speak"; items: SpeakItem[] }
   | { type: "tone"; step: number }
   | { type: "shake"; itemIds: string[] }
-  /** Ask the board for one `timer` event. The board drops it when the level changes. */
-  | { type: "timer"; ms: number }
+  /**
+   * Ask the board for one `timer` event. The board drops it when the level changes.
+   * With `afterSpeech`, the wait starts once the sentence in the same step has been heard.
+   */
+  | { type: "timer"; ms: number; afterSpeech?: boolean }
   | { type: "complete" };
 
 export type BaseState = {

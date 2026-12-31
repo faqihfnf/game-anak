@@ -76,7 +76,7 @@ export const GAMES: Game[] = [
     id: "pattern",
     name: "Lanjutkan pola",
     color: "var(--game-pattern)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "pattern-ab", engine: "pattern", tag: "AB", name: "Pola AB", unit: "AB", look: "shape", members: ["lingkaran", "segitiga"], rounds: 4 },
       { id: "pattern-ab-2", engine: "pattern", tag: "AB", name: "Pola AB, bentuk lain", unit: "AB", look: "shape", members: ["persegi", "bintang"], rounds: 4 },
@@ -90,7 +90,7 @@ export const GAMES: Game[] = [
     id: "hijaiyah",
     name: "Hijaiyah",
     color: "var(--game-hijaiyah)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "hijaiyah-match-1", engine: "match", tag: "ا–ث", name: "Cocokkan alif sampai tsa", values: ["ا", "ب", "ت", "ث"], rows: 4, left: "hijaiyah", right: "hijaiyah" },
       { id: "hijaiyah-match-2", engine: "match", tag: "ج–د", name: "Cocokkan jim sampai dal", values: ["ج", "ح", "خ", "د"], rows: 4, left: "hijaiyah", right: "hijaiyah" },
