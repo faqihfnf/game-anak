@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Sambung titik angka</title>
+<meta name="claude:search" content="Dua permainan belajar berbahasa Indonesia untuk anak sekitar 4 tahun. Sambung titik (connect the dots): menarik garis antar angka sampai gambar muncul. Cocokkan (matching): menarik garis dari angka atau huruf di kiri ke pasangannya di kanan. Tampilannya kertas gambar putih di meja kuning dengan krayon, dengan pengaturan untuk orang tua.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--table:#ffcb2e;--edge:#f0a800;--ink:#3b1c4a;--paper:#fffdf6;--red:#e8433f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--table);color:var(--ink);font:600 17px/1.4 "Baloo 2",ui-rounded,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;align-items:center;gap:8px;padding:10px 16px 6px}
+h1{font-size:24px;line-height:1.05;font-weight:800;margin:0;flex:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#modes{flex:1;display:flex;gap:4px;max-width:260px;margin-right:auto;background:var(--edge);border-radius:26px;padding:4px}
+#modes button{flex:1;height:44px;border-radius:22px;background:none;padding:0 4px}#modes [aria-pressed=true]{background:var(--paper)}
+.ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 3px 0 var(--edge)}
+.ic svg{width:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<header><h1 class="vh">Sambung titik angka</h1><div id="modes" role="group" aria-label="Pilih permainan"><button id="m-dots">Sambung</button><button id="m-match">Cocokkan</button></div>
+<button class="ic" id="again" aria-label="Ulangi"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg></button>
+<button class="ic" id="parent" aria-label="Untuk orang tua"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
+<style>
+#board{width:100%;height:100%;padding:0 12px;touch-action:none;display:block}
+.dot{cursor:pointer}.dot circle{fill:#fff;stroke:var(--ink);stroke-width:4}
+.dot text{font:800 25px "Baloo 2",system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.dot.on circle{fill:var(--c);stroke:var(--c)}.dot.on text{fill:#fff}
+.dot .halo{fill:var(--c);stroke:none;opacity:0}
+.dot.next .halo{opacity:.3;animation:pulse 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dot.shake{animation:shake .45s}
+@keyframes pulse{50%{transform:scale(1.35)}}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-5px)}}
+#art{transform-origin:200px 200px}.win #art{animation:pop .6s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.8);opacity:.2}}
+.win .dot,.win #line{display:none}
+.item{cursor:pointer}.item rect{fill:#fff;stroke:var(--ink);stroke-width:4}.item text{font:800 46px "Baloo 2",system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.item.sel rect{fill:#fff0b8;stroke:var(--red);stroke-width:7}.item.ok{cursor:default}.item.ok rect{stroke:var(--k);stroke-width:7}.item.shake{animation:shake .45s}
+#say{text-align:center;font-size:26px;font-weight:800;line-height:1.1;min-height:62px;padding:6px 16px;display:flex;align-items:center;justify-content:center;gap:16px}
+#go{background:var(--red);color:#fff;width:92px;height:50px;border-radius:25px;box-shadow:0 4px 0 #a92422;display:grid;place-items:center}
+#go svg{width:32px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+</style>
+<svg id="board" viewBox="0 -22 400 444" aria-label="Kertas gambar">
+<rect x="6" y="-8" width="388" height="428" rx="22" fill="#f0a800"/><rect x="6" y="-16" width="388" height="428" rx="22" fill="#fffdf6"/>
+<g id="art"></g><polyline id="line" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="links" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"></g><g id="dots"></g>
+<g id="crayon" visibility="hidden" pointer-events="none"><path d="M0 0 9-20 27-11Z"/><path d="M5-22 31-9 69-85 43-98Z"/><path d="M12-36 38-23 44-35 18-48ZM36-83 62-70 65-76 39-89Z" fill="#fff" opacity=".45"/></g>
+</svg>
+<div id="say"><span id="word" aria-live="polite"></span><button id="go" aria-label="Berikutnya" hidden><svg viewBox="0 0 32 24"><path d="M4 12h23M18 3l9 9-9 9"/></svg></button></div>
+<style>
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,76px));justify-content:center;gap:8px;padding:10px 12px max(14px,env(safe-area-inset-bottom));background:var(--edge)}
+nav button{background:var(--paper);border-radius:14px;padding:3px;aspect-ratio:1;border:4px solid transparent}
+nav button[aria-current=true]{border-color:var(--red)}
+nav svg{width:100%;height:100%;display:block}
+.sheet{position:fixed;inset:0;background:#3b1c4acc;display:grid;place-items:center;padding:16px;overflow:auto}
+.sheet>div{background:var(--paper);border-radius:24px;padding:22px;max-width:430px;width:100%}
+.sheet h2{font-size:26px;line-height:1.1;margin:0 0 8px}.sheet p{margin:0 0 12px}
+.sheet label{display:flex;gap:12px;align-items:center;min-height:48px}
+.sheet input{width:26px;height:26px;accent-color:var(--red);flex:none}
+.big{background:var(--red);color:#fff;min-height:50px;border-radius:25px;padding:0 24px;width:100%;margin-top:8px}
+.plain{background:none;min-height:48px;width:100%;text-decoration:underline}
+#rest{text-align:center}#rest svg{width:150px}
+</style>
+<nav id="shelf" aria-label="Pilih tingkat"></nav>
+<div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="st" hidden><div>
+<h2 id="st">Untuk orang tua</h2>
+<p>Dampingi dan sebutkan angkanya bersama. Anak boleh menarik garis atau mengetuk titik satu per satu.</p>
+<label for="sound"><input type="checkbox" id="sound" checked>Suara</label>
+<label for="guide"><input type="checkbox" id="guide" checked>Tandai titik berikutnya (Sambung)</label>
+<p>Matikan tanda ini bila anak sudah lancar, supaya ia mencari urutannya sendiri.</p>
+<p id="voice"></p>
+<button class="big" id="close">Kembali bermain</button><button class="plain" id="reset">Hapus progres</button></div></div>
+<div class="sheet" id="restwrap" role="dialog" aria-modal="true" aria-labelledby="rt" hidden><div id="rest">
+<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M20 112h160" stroke="#f0a800" stroke-width="10" stroke-linecap="round"/><path d="M45 108c0-62 30-84 58-84s55 24 55 84Z" fill="#f58a3c"/><path d="M62 42 58 8 88 27ZM144 42l4-34-30 19Z" fill="#f58a3c"/><path d="M72 62q9 9 18 0M112 62q9 9 18 0M94 80q7 7 14 0" fill="none" stroke="#3b1c4a" stroke-width="5" stroke-linecap="round"/></svg>
+<h2 id="rt">Hebat! Istirahat dulu, ya</h2><p>Sudah tiga permainan. Sekarang coba menggambar di kertas.</p>
+<button class="big" id="bye">Selesai</button><button class="plain" id="more">Lanjut satu putaran lagi</button></div></div>
+<script>{
+const $=i=>document.getElementById(i);
+const WORDS=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
+// Content: to add a picture, add one entry. points = dot order, back/front = details drawn behind/over the shape.
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#3b1c4a"/><circle cx="${x+4}" cy="${y-4}" r="4" fill="#fff"/>`;
+const PICTURES=[
+{name:'Rumah',color:'#e8433f',fill:'#ffd9a0',points:[[95,340],[95,185],[200,65],[305,185],[305,340]],back:'',
+ front:`<path d="M95 185 200 65 305 185Z" fill="#e8433f"/><path d="M175 340v-85q25-28 50 0v85Z" fill="#8a4b2a"/><circle cx="213" cy="300" r="5" fill="#ffcb2e"/><path d="M116 215h40v40h-40ZM244 215h40v40h-40Z" fill="#5cc3ee" stroke="#fff" stroke-width="6"/><circle cx="200" cy="140" r="17" fill="#ffe9c7"/>`},
+{name:'Permata',color:'#0f9fc4',fill:'#4fd0ea',points:[[130,85],[270,85],[350,180],[200,345],[50,180]],back:'',
+ front:`<path d="M50 180 130 85 145 180ZM270 85 350 180H255Z" fill="#8fe6f5"/><path d="M130 85H270L255 180H145Z" fill="#c9f6fc"/><path d="M145 180H255L200 345Z" fill="#26b3d6"/><path d="M255 180H350L200 345Z" fill="#0f8fb4"/>`},
+{name:'Gunung',color:'#6b4bc4',fill:'#8b6fdc',points:[[40,325],[135,135],[200,215],[270,80],[360,325]],back:'<circle cx="80" cy="85" r="36" fill="#ffb21f"/>',
+ front:`<path d="M270 80 360 325H250L285 215 262 160Z" fill="#6b4bc4"/><path d="M135 135 164 171 145 187 128 172 108 189ZM270 80 298 156 276 142 258 162 237 144Z" fill="#fff"/>`},
+{name:'Bintang',color:'#f08a00',fill:'#ffc21c',points:[[200,45],[242,142],[347,152],[268,221],[291,325],[200,270],[109,325],[132,221],[53,152],[158,142]],back:'',
+ front:`${eye(172,190)}${eye(228,190)}<path d="M178 220q22 24 44 0" fill="none" stroke="#3b1c4a" stroke-width="7" stroke-linecap="round"/><circle cx="146" cy="213" r="10" fill="#ff8f6b"/><circle cx="254" cy="213" r="10" fill="#ff8f6b"/>`},
+{name:'Ikan',color:'#f2622e',fill:'#ff8b4d',points:[[45,200],[105,130],[185,100],[260,145],[350,90],[325,200],[350,310],[260,255],[185,300],[105,270]],back:'<circle cx="60" cy="110" r="10" fill="#9adcf2"/><circle cx="38" cy="78" r="7" fill="#9adcf2"/>',
+ front:`<path d="M260 145 350 90 325 200 350 310 260 255Z" fill="#e8433f"/><path d="M150 113 185 100 203 111Q178 200 203 289L185 300 150 285Q124 200 150 113Z" fill="#fff"/><path d="M225 175q28 25 0 50" fill="none" stroke="#e8433f" stroke-width="8" stroke-linecap="round"/>${eye(103,180)}<path d="M66 219q14 12 28 4" fill="none" stroke="#3b1c4a" stroke-width="6" stroke-linecap="round"/>`},
+{name:'Roket',color:'#2566d8',fill:'#eaf1ff',points:[[200,40],[260,130],[260,230],[325,320],[245,305],[200,345],[155,305],[75,320],[140,230],[140,130]],back:'<path d="M165 305 200 400 235 305Z" fill="#ff9b21"/>',
+ front:`<path d="M200 40 260 130H140Z" fill="#e8433f"/><path d="M260 230 325 320 245 305ZM140 230 75 320 155 305Z" fill="#2566d8"/><path d="M155 305 200 345 245 305Z" fill="#8ba6d8"/><circle cx="200" cy="190" r="31" fill="#2566d8"/><circle cx="200" cy="190" r="20" fill="#8fe0fa"/>`}];
+const KEY='connect-dots-v1';
+let state={level:0,step:0,done:[],mode:"dots",matchLevel:0,matchDone:[],sound:true,guide:true};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(!PICTURES[state.level])state.level=state.step=0;
+const isMatch=()=>state.mode==='match';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+let session=0,dragging=false,ctx,won=false;
+const board=$('board'),pic=()=>PICTURES[state.level];
+
+// Sound: Indonesian voice when the device has one, plus a rising note.
+const synth=window.speechSynthesis;
+const voiceId=()=>synth?.getVoices().find(v=>/^(id|in)\b/i.test(v.lang));
+const canSpeak=()=>!!synth&&(!!voiceId()||!synth.getVoices().length);
+function say(text){if(!state.sound||!canSpeak())return;try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';const v=voiceId();if(v)u.voice=v;u.rate=.85;u.pitch=1.1;synth.speak(u)}catch{}}
+function note(n,delay=0){if(!state.sound)return;try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.type='triangle';o.frequency.value=262*2**([0,2,4,7,9,12,14,16,19,21][n]/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.45)}catch{}}
+
+const shape=p=>`${p.back}<polygon points="${p.points.join(' ')}" fill="${p.fill}" stroke="${p.color}" stroke-width="11" stroke-linejoin="round"/>${p.front}`;
+function shelf(){if(isMatch())return matchShelf();$('shelf').innerHTML=PICTURES.map((p,i)=>`<button data-i="${i}" aria-label="${p.name}, ${p.points.length} titik${state.done.includes(i)?', selesai':''}" aria-current="${i===state.level}"><svg viewBox="0 0 400 400">${state.done.includes(i)?shape(p):`<polygon points="${p.points.join(' ')}" fill="#e9e1cf"/><text x="200" y="215" text-anchor="middle" dominant-baseline="central" font-size="130" font-weight="800" fill="#3b1c4a">${p.points.length}</text>`}</svg></button>`).join('')}
+function draw(tip){
+ const p=pic(),pts=p.points.slice(0,state.step);
+ $('line').setAttribute('points',[...pts,...(tip?[tip]:[])].join(' '));$('line').setAttribute('stroke',p.color);
+}
+function word(t){$('word').textContent=t}
+function load(i,step=0){
+ $('links').innerHTML='';
+ state.level=i;state.step=step;won=false;dragging=false;save();
+ const p=pic();board.classList.remove('win');board.style.setProperty('--c',p.color);$('art').innerHTML='';$('go').hidden=true;$('crayon').setAttribute('visibility','hidden');$('crayon').setAttribute('fill',p.color);
+ $('dots').innerHTML=p.points.map(([x,y],n)=>`<g transform="translate(${x} ${y})"><g class="dot" role="button" tabindex="0" data-n="${n}" aria-label="Titik ${n+1}"><circle class="halo" r="31"/><circle r="22"/><text y="2">${n+1}</text></g></g>`).join('');
+ draw();marks();shelf();word(step?`Cari angka ${step+1}`:'Mulai dari angka 1');
+}
+const inner=()=>[...$('dots').querySelectorAll('.dot')];
+function marks(){inner().forEach((d,i)=>{d.classList.toggle('on',i<state.step);d.classList.toggle('next',i===state.step&&(state.guide||i===0))})}
+function connect(){
+ const n=state.step++;note(n);word(`${n+1} · ${WORDS[n+1]}`);save();draw();marks();
+ if(state.step===pic().points.length)win();else say(WORDS[n+1]);
+}
+function win(){
+ won=true;dragging=false;$('crayon').setAttribute('visibility','hidden');const p=pic();
+ if(!state.done.includes(state.level))state.done.push(state.level);
+ state.step=0;save();session++;$('art').innerHTML=shape(p);board.classList.add('win');shelf();
+ word(`${p.name}!`);$('go').hidden=false;say(`${WORDS[p.points.length]}. ${p.name}!`);[0,2,4,5].forEach((n,i)=>note(n,.25+i*.14));
+}
+function hint(n){
+ const d=inner()[state.step];d.classList.remove('shake');d.getBoundingClientRect();d.classList.add('shake');
+ word(`Itu ${n+1}. Cari angka ${state.step+1}`);say(`Itu ${WORDS[n+1]}. Cari angka ${WORDS[state.step+1]}`);
+}
+// ---- Matching game. To add a level, add one entry: pairs = values to draw from, rows = pairs shown.
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const LEVELS=[
+{name:'Angka 1 sampai 3',tag:'1–3',values:range(1,3),rows:3,right:'number'},
+{name:'Angka 1 sampai 5',tag:'1–5',values:range(1,5),rows:4,right:'number'},
+{name:'Angka 6 sampai 10',tag:'6–10',values:range(6,10),rows:4,right:'number'},
+{name:'Jumlah benda 1 sampai 3',tag:'1–3',values:range(1,3),rows:3,right:'count'},
+{name:'Jumlah benda 1 sampai 5',tag:'1–5',values:range(1,5),rows:4,right:'count'},
+{name:'Huruf besar dan kecil',tag:'A a',values:['A','B','D','E','G','H'],rows:4,right:'lower'}];
+const LETTERS={A:'a',B:'be',D:'de',E:'e',G:'ge',H:'ha'};
+const LINE=['#e8433f','#2566d8','#1b9a59','#8b4fd0'];
+if(!LEVELS[state.matchLevel])state.matchLevel=0;
+const spoken=v=>typeof v==='number'?WORDS[v]:LETTERS[v];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const apple=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-8C-7-14-15-8-14 1-13 10-6 14 0 11 6 14 13 10 14 1 15-8 7-14 0-8Z" fill="#e8433f"/><path d="M0-8q0-6 4-9" stroke="#8a4b2a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+const SPOTS=[[],[[0,2]],[[-20,2],[20,2]],[[0,-15],[-20,19],[20,19]],[[-20,-15],[20,-15],[-20,19],[20,19]],[[-30,-15],[0,-15],[30,-15],[-16,19],[16,19]]];
+let items=[],sel=null,matched=0;
+const face=(v,kind)=>kind==='count'?SPOTS[v].map(p=>apple(...p)).join(''):`<text y="4">${kind==='lower'?v.toLowerCase():v}</text>`;
+function matchShelf(){$('shelf').innerHTML=LEVELS.map((l,i)=>{const done=state.matchDone.includes(i);return`<button data-i="${i}" aria-label="${l.name}${done?', selesai':''}" aria-current="${i===state.matchLevel}"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="${done?'#c9efd6':'#fffdf6'}"/>${l.right==='count'?`<g transform="translate(50 36) scale(1.5)">${apple(0,0)}</g>`:'<path d="M20 22 74 48M20 48 74 22" stroke="#2566d8" stroke-width="7" stroke-linecap="round"/>'}<text x="50" y="80" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="800" fill="#3b1c4a">${l.tag}</text></svg></button>`}).join('')}
+function loadMatch(i){
+ state.matchLevel=i;won=false;dragging=false;sel=null;matched=0;save();
+ const l=LEVELS[i],left=shuffle(l.values).slice(0,l.rows).sort((a,b)=>a<b?-1:1);let right;do right=shuffle(left);while(right.every((v,k)=>v===left[k]));
+ const gap=l.rows===3?126:100,y=k=>198+(k-(l.rows-1)/2)*gap;
+ items=[...left.map((v,k)=>({v,side:0,x:72,y:y(k),kind:'plain'})),...right.map((v,k)=>({v,side:1,x:324,y:y(k),kind:l.right}))];
+ board.classList.remove('win');$('art').innerHTML=$('links').innerHTML='';$('line').setAttribute('points','');$('go').hidden=true;$('crayon').setAttribute('visibility','hidden');
+ $('dots').innerHTML=items.map((t,n)=>`<g transform="translate(${t.x} ${t.y})"><g class="item" role="button" tabindex="0" data-n="${n}" aria-label="${t.side?'Kanan':'Kiri'}, ${t.kind==='count'?t.v+' apel':t.kind==='lower'?t.v.toLowerCase()+' kecil':t.v}"><rect x="-50" y="-41" width="100" height="82" rx="20"/>${face(t.v,t.kind)}</g></g>`).join('');
+ shelf();word(l.right==='count'?'Hitung, lalu cocokkan':'Cari pasangannya');
+}
+const node=n=>$('dots').querySelectorAll('.item')[n];
+function select(n){if(sel!==null)node(sel)?.classList.remove('sel');sel=n;if(n!==null){node(n).classList.add('sel');word(LEVELS[state.matchLevel].right==='count'&&items[n].side?'Ada berapa?':`${items[n].v}`);if(!(items[n].kind==='count'))say(spoken(items[n].v));else say('Ada berapa?')}}
+const itemAt=([x,y])=>items.findIndex(t=>!t.ok&&Math.abs(t.x-x)<62&&Math.abs(t.y-y)<49);
+const edge=t=>[t.x+(t.side?-60:58),t.y];
+function tryMatch(a,b){
+ const L=items[a].side?b:a,R=items[a].side?a:b,p=items[L],q=items[R];select2();
+ if(p.v!==q.v){for(const n of[a,b]){const d=node(n);d.classList.remove('shake');d.getBoundingClientRect();d.classList.add('shake')}word('Belum sama. Coba lagi, ya');say('Belum sama. Coba lagi, ya');return}
+ const c=LINE[items.slice(0,items.length/2).indexOf(p)],s=edge(p),e=edge(q),g=Math.atan2(e[1]-s[1],e[0]-s[0]),h=k=>[e[0]-24*Math.cos(g+k),e[1]-24*Math.sin(g+k)].map(Math.round).join(' ');
+ $('links').insertAdjacentHTML('beforeend',`<path stroke="${c}" d="M${s} L${e} M${h(.55)} L${e} L${h(-.55)}"/>`);
+ for(const n of[L,R]){items[n].ok=true;node(n).classList.add('ok');node(n).style.setProperty('--k',c)}
+ note(Math.min(matched*2,9));matched++;word(typeof p.v==='number'?`${p.v} · ${WORDS[p.v]}`:`${p.v} ${p.v.toLowerCase()}`);
+ if(matched<items.length/2)return say(spoken(p.v));
+ won=true;session++;if(!state.matchDone.includes(state.matchLevel))state.matchDone.push(state.matchLevel);save();shelf();
+ word('Hebat!');say(`${spoken(p.v)}. Hebat!`);$('go').hidden=false;[0,2,4,5].forEach((n,i)=>note(n,.25+i*.14));
+}
+function select2(){if(sel!==null)node(sel).classList.remove('sel');sel=null}
+function pick(n){if(sel!==null&&items[sel].side!==items[n].side)tryMatch(sel,n);else select(n)}
+function matchDraw(q){const c=LINE[sel%(items.length/2)];$('crayon').setAttribute('fill',c);$('line').setAttribute('stroke',c);$('line').setAttribute('points',`${edge(items[sel])} ${q}`);crayon(q)}
+function matchDown(q){const n=itemAt(q);if(n<0)return;pick(n);dragging=sel!==null}
+function matchUp(q){const was=dragging;dragging=false;$('line').setAttribute('points','');$('crayon').setAttribute('visibility','hidden');if(!was||sel===null||!q)return;const n=itemAt(q);if(n>=0&&items[n].side!==items[sel].side)tryMatch(sel,n)}
+function open(){const m=isMatch();$('m-dots').setAttribute('aria-pressed',!m);$('m-match').setAttribute('aria-pressed',m);m?loadMatch(state.matchLevel):load(state.level,Math.min(state.step,pic().points.length-1))}
+for(const m of['dots','match'])$('m-'+m).onclick=()=>{if(state.mode===m)return;state.mode=m;save();open()};
+
+const at=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());return[Math.round(q.x),Math.round(q.y)]};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const near=q=>{let best=-1,m=42;pic().points.forEach((p,i)=>{const d=dist(p,q);if(d<m){m=d;best=i}});return best};
+function crayon(q){$('crayon').setAttribute('visibility','visible');$('crayon').setAttribute('transform',`translate(${q})`)}
+let pointer=null;
+board.addEventListener('pointerdown',e=>{
+ if(won||pointer!==null)return;e.preventDefault();pointer=e.pointerId;try{board.setPointerCapture(pointer)}catch{}
+ const q=at(e);if(isMatch())return matchDown(q);const n=near(q);
+ if(n===state.step)connect();else if(n>state.step)return hint(n);
+ if(won||!state.step)return;
+ dragging=true;crayon(q);draw(q);
+});
+board.addEventListener('pointermove',e=>{
+ if(!dragging||e.pointerId!==pointer)return;if(isMatch())return matchDraw(at(e));
+ for(const s of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const q=at(s);if(dist(pic().points[state.step],q)<34){connect();if(won)return}crayon(q);draw(q)}
+});
+const up=e=>{if(e.pointerId!==pointer)return;pointer=null;if(isMatch())return matchUp(e.type==='pointerup'&&at(e));dragging=false;$('crayon').setAttribute('visibility','hidden');if(!won)draw()};
+board.addEventListener('pointerup',up);board.addEventListener('pointercancel',up);
+$('dots').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(isMatch()){const k=+e.target.closest('.item').dataset.n;if(!won&&!items[k].ok)pick(k);return}const n=+e.target.closest('.dot').dataset.n;if(won)return;if(n===state.step)connect();else if(n>state.step)hint(n)});
+const next=()=>isMatch()?loadMatch((state.matchLevel+1)%LEVELS.length):load((state.level+1)%PICTURES.length);
+$('go').onclick=()=>{if(session>=3){$('restwrap').hidden=false;say('Hebat! Istirahat dulu, ya');$('bye').focus()}else next()};
+$('more').onclick=()=>{session=0;$('restwrap').hidden=true;next()};
+$('bye').onclick=()=>{session=0;$('restwrap').hidden=true;next()};
+$('again').onclick=()=>isMatch()?loadMatch(state.matchLevel):load(state.level);
+$('shelf').onclick=e=>{const b=e.target.closest('button');if(b)(isMatch()?loadMatch:load)(+b.dataset.i)};
+$('parent').onclick=()=>{$('voice').textContent=canSpeak()?'Bila angka tidak terdengar, periksa volume dan suara bahasa Indonesia di perangkat.':'Perangkat ini tidak menyediakan suara bahasa Indonesia, jadi hanya nada yang berbunyi. Sebutkan angkanya untuk anak, ya.';$('settings').hidden=false;$('close').focus()};
+$('close').onclick=()=>{$('settings').hidden=true;$('parent').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').hidden=true});
+for(const k of['sound','guide']){$(k).checked=state[k];$(k).onchange=e=>{state[k]=e.target.checked;save();if(!state.sound)synth?.cancel();if(!won&&!isMatch())marks()}}
+$('reset').onclick=()=>{state.done=[];state.matchDone=[];session=state.level=state.step=state.matchLevel=0;open();$('settings').hidden=true};
+open();
+}</script></body></html>

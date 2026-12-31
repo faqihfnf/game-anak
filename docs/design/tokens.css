@@ -1,0 +1,29 @@
+/* Values taken from the approved prototype and mockups. */
+:root {
+  --color-table: #ffcb2e;        /* page background */
+  --color-table-edge: #f0a800;   /* shelf, shadows */
+  --color-paper: #fffdf6;        /* board, tiles */
+  --color-ink: #3b1c4a;          /* text, tile outline */
+  --color-action: #e8433f;       /* main button, active level */
+  --color-action-edge: #a92422;
+  --color-done: #c9efd6;
+  --color-selected: #fff0b8;
+  --color-empty: #f7f1e2;
+  --color-empty-line: #cfc6b2;
+  --color-guide: #ece4d2;        /* trace path */
+
+  --game-connect-dots: #e8433f;
+  --game-match: #2566d8;
+  --game-trace: #1b9a59;
+  --game-listen-pick: #8b4fd0;
+  --game-order: #0b86a6;
+  --game-pattern: #d4501f;
+  --game-hijaiyah: #0b7a6b;
+
+  --line-1: #e8433f; --line-2: #2566d8; --line-3: #1b9a59; --line-4: #8b4fd0;
+
+  --font-ui: "Baloo 2", ui-rounded, system-ui, sans-serif;  /* 600, 800 */
+  --font-arabic: "Amiri", serif;                            /* 700 */
+  --radius-tile: 20px;
+  --radius-sheet: 24px;
+}
