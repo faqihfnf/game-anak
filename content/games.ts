@@ -34,7 +34,7 @@ export const GAMES: Game[] = [
     id: "trace",
     name: "Telusuri",
     color: "var(--game-trace)",
-    ready: false,
+    ready: true,
     levels: [
       { id: "trace-1-3", engine: "trace", tag: "1–3", name: "Angka 1 sampai 3", glyphs: ["1", "2", "3"] },
       { id: "trace-4-6", engine: "trace", tag: "4–6", name: "Angka 4 sampai 6", glyphs: ["4", "5", "6"] },

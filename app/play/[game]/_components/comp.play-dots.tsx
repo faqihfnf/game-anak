@@ -1,11 +1,9 @@
+import { toPoints } from "@/components/comp.glyph-stroke";
 import { PICTURES, type Picture } from "@/content/pictures";
 import { dotId, type ConnectDotsState } from "@/lib/engines/connect-dots";
-import type { Point } from "@/lib/engines/types";
 import type { ViewProps } from "./comp.play-board";
 import { PlayCrayon } from "./comp.play-crayon";
 import { shakeClass } from "./use-play-engine";
-
-const toPoints = (points: readonly Point[]) => points.map(({ x, y }) => `${x},${y}`).join(" ");
 
 export function PictureArt({ picture }: { picture: Picture }) {
   return (
