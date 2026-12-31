@@ -6,9 +6,11 @@ import { hasDeviceVoice, stopSpeaking, subscribeVoices } from "@/lib/audio/speak
 import { updateSaved } from "@/lib/storage/progress";
 import { activeProfile, withoutProgress, withSettings, type Settings } from "@/lib/storage/state";
 import { useSaved } from "@/lib/storage/use-saved";
+import { useFamily } from "@/lib/sync/use-family";
 
 export function ParentSettings() {
   const saved = useSaved();
+  const family = useFamily();
   const router = useRouter();
   const voice = useSyncExternalStore(subscribeVoices, hasDeviceVoice, () => true);
   const [confirming, setConfirming] = useState(false);
@@ -45,7 +47,10 @@ export function ParentSettings() {
       </button>
       {confirming ? (
         <div className="mt-4 rounded-tile bg-selected p-3">
-          <p className="mb-2">Hapus tanda selesai {child?.nickname} di {finished} level? Ini tidak bisa dibatalkan.</p>
+          <p className="mb-2">
+            Hapus tanda selesai {child?.nickname} di {finished} level{family && " di semua perangkat"}? Ini tidak bisa
+            dibatalkan.
+          </p>
           <div className="flex gap-2">
             <button
               type="button"

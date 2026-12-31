@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { AppUpdater } from "@/components/comp.app-updater";
+import { SyncRunner } from "@/components/comp.sync-runner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {children}
         <AppUpdater />
+        <SyncRunner />
       </body>
     </html>
   );
