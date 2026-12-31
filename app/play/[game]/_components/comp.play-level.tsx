@@ -4,12 +4,14 @@ import { listenPick } from "@/lib/engines/listen-pick";
 import { match } from "@/lib/engines/match";
 import { order } from "@/lib/engines/order";
 import { pattern } from "@/lib/engines/pattern";
+import { trace } from "@/lib/engines/trace";
 import { PlayBoard } from "./comp.play-board";
 import { PlayDots } from "./comp.play-dots";
 import { PlayListen } from "./comp.play-listen";
 import { PlayMatch } from "./comp.play-match";
 import { PlayOrder } from "./comp.play-order";
 import { PlayPattern } from "./comp.play-pattern";
+import { PlayTrace } from "./comp.play-trace";
 
 type Props = { level: Level; guide: boolean; onComplete: () => void; onNext: () => void };
 
@@ -26,7 +28,7 @@ export function PlayLevel({ level, ...rest }: Props) {
       return <PlayBoard engine={order} View={PlayOrder} level={level} {...rest} />;
     case "pattern":
       return <PlayBoard engine={pattern} View={PlayPattern} level={level} {...rest} />;
-    default:
-      return null;
+    case "trace":
+      return <PlayBoard engine={trace} View={PlayTrace} level={level} {...rest} />;
   }
 }

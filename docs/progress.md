@@ -1,6 +1,6 @@
 # Progres
 
-**Fase sekarang:** 4 (Fase 0 sampai 3 menunggu merge)
+**Fase sekarang:** 5 (Fase 0 sampai 4 menunggu merge)
 
 ## Selesai
 
@@ -10,11 +10,13 @@
 - Fase 1: Sambung titik, Cocokkan, audio, penyimpanan, layar istirahat, halaman orang tua (belum diuji di perangkat asli)
 - Fase 2: Dengar pilih, Urutkan (belum diuji di perangkat asli)
 - Fase 3: Lanjutkan pola, Hijaiyah cocokkan (belum diuji di perangkat asli). Level dengar hijaiyah tersembunyi menunggu rekaman.
+- Fase 4: Telusuri, 19 bentuk (belum diuji dengan jari sungguhan)
 - Daftar rekaman: `docs/recording-list.md`
 
 ## Perlu keputusan
 
 - Nama app dan subdomain
+- Bentuk dan urutan goresan di Telusuri: cocokkan dengan cara sekolah anak. Jalankan `pnpm dev`, buka http://localhost:3000/dev/glyphs
 - Siapa yang merekam suara Indonesia dan hijaiyah
 - Repo GitHub `game-anak` berstatus **publik**. Kalau maunya privat, ubah sendiri di pengaturan repo.
 
@@ -41,6 +43,9 @@
 | 2026-12-31 | Mengetuk baris pola mengulang ucapannya | Setara tombol pengeras suara di Dengar pilih. |
 | 2026-12-31 | Angka 11 bisa muncul sebagai pengecoh saat jawabannya 10 | Aturannya "dua angka tetangga", dan batas 10 hanya untuk jawaban. |
 | 2026-12-31 | Di layar, ح ditulis "ha"; file rekamannya tetap `hha` | `hha` hanya pembeda nama file, dan membingungkan bila dibaca pendamping. |
+| 2026-12-31 | Bentuk glyph dipakai apa adanya dari games.md, tanpa menunggu pemeriksaan | Sesuai arahan sesi ini. Semua 19 bentuk sudah dilihat di halaman pratinjau dan terbaca jelas, tetapi urutan goresannya belum dicek dengan cara sekolah. |
+| 2026-12-31 | Menyentuh jauh dari penanda: penanda bergoyang, lalu "Mulai dari sini" atau "Lanjutkan dari sini" | Aturan produk 2 meminta goyangan dan petunjuk ucapan. |
+| 2026-12-31 | Jari yang melenceng boleh kembali ke penanda tanpa diangkat | Lebih mudah bagi anak. Kemajuan tetap hanya bergerak dari titik terakhir, jadi tidak membuka jalan pintas. |
 
 ## Catatan uji dengan anak
 
@@ -89,3 +94,16 @@ Uji di HP dan tablet asli:
 
 1. Lanjutkan pola: apakah ucapan enam bentuk terasa terlalu lama untuk anak.
 2. Hijaiyah: apakah titik pada ب ت ث cukup jelas di layar HP.
+
+### 2026-12-31, Fase 4
+
+- Unit test mencakup gerakan cepat, persilangan angka 8, jari melenceng, jari terangkat lalu lanjut, dan jari yang goyah, untuk semua bentuk.
+- Semua toleransi ada di konstanta `TRACE` di `lib/engines/trace.ts`.
+
+Urutan goresan yang perlu dicek dengan sekolah: T (tegak dulu, baru palang), 5 (badan dulu, baru topi), E (tegak, lalu palang dari atas ke bawah), 8 dan 9 (mulai dari kanan atas).
+
+Uji di HP dan tablet asli:
+
+1. Telusuri 8 dan 3 dengan jari anak. Bila garis sering berhenti, naikkan `reach` dan `stray` sedikit demi sedikit.
+2. Goreskan cepat; garis tidak boleh tertinggal lalu macet.
+3. Angkat jari di tengah goresan, lalu lanjutkan dari penanda.
