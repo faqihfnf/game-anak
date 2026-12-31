@@ -5,8 +5,9 @@ const FILES = ["__FILES__"];
 
 const PREFIX = "belajar-";
 const CACHE = PREFIX + VERSION;
-/** Next.js fetches page data separately when moving between pages. */
-const dataKey = (path) => `${path}?page-data`;
+/** Next.js fetches page data separately when moving between pages: whole, or one segment at a time. */
+const dataKey = (path, segment) => `${path}?page-data=${encodeURIComponent(segment ?? "")}`;
+const segmentHeaders = (segment) => ({ RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": segment });
 
 async function store(cache, key, url, init) {
   const response = await fetch(url, { ...init, cache: "no-cache" });
@@ -20,8 +21,13 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE).then((cache) =>
       Promise.all([
         ...FILES.map((file) => store(cache, file, file)),
-        ...PAGES.map((page) => store(cache, page, page)),
-        ...PAGES.map((page) => store(cache, dataKey(page), `${page}?_rsc`, { headers: { RSC: "1" } })),
+        ...PAGES.flatMap(({ path, segments }) => [
+          store(cache, path, path),
+          store(cache, dataKey(path), `${path}?_rsc`, { headers: { RSC: "1" } }),
+          ...segments.map((segment) =>
+            store(cache, dataKey(path, segment), `${path}?_rsc`, { headers: segmentHeaders(segment) }),
+          ),
+        ]),
       ]),
     ),
   );
@@ -59,6 +65,6 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
-  const key = request.headers.has("RSC") ? dataKey(path) : path;
+  const key = request.headers.has("RSC") ? dataKey(path, request.headers.get("Next-Router-Segment-Prefetch")) : path;
   event.respondWith(fromCache(key).then((hit) => hit ?? fetch(request)));
 });
